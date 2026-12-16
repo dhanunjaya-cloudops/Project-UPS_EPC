@@ -17,6 +17,8 @@ docker rm -f webserver
 |:#|:	Concept	:|What You Should Learn:|
 |:1:|:Dockerfile :|	Creating custom Docker images:|
 |:2:|:	FROM	:|Selecting a base image:|
+
+
 3	RUN	Executing build commands
 4	CMD	Defining default container commands
 5	ENTRYPOINT	Configuring container executables
