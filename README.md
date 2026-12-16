@@ -14,9 +14,10 @@ docker start webserver
 docker rm -f webserver
 
 ## Docker Images and Dockerfile
-|:#|:	Concept	:|What You Should Learn:|
-|:1:|:Dockerfile :|	Creating custom Docker images:|
-|:2:|:	FROM	:|Selecting a base image:|
+|#|	Concept	|What You Should Learn|
+|:--|:---------------:|---------------:|
+|1|Dockerfile |	Creating custom Docker images|
+|2|	FROM	|Selecting a base image|
 
 
 3	RUN	Executing build commands
