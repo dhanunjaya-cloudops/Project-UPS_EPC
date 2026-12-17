@@ -5,7 +5,7 @@ ENV app = frontend_env
 WORKDIR /app
 COPY /app.code /app
 #ADD 
-ENTRYPOINT ["curl"]
+ENTRYPOINT ["curl", "http://"]
 CMD ["google.com"]
 CMD sleep 100
 RUN useradd testuser
