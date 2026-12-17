@@ -1,4 +1,4 @@
 FROM almalinux:9-minimal
-RUN curl https://google.com
-RUN sleep 100
-CMD sleep 100
+RUN dnf install nginx -y
+RUN rm -rf /usr/share/nginx/html/*
+COPY index.html /usr/share/nginx/html
