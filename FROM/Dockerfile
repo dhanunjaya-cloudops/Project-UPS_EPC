@@ -5,8 +5,8 @@ ENV app = frontend_env
 WORKDIR /app
 COPY /app.code /app
 #ADD 
-ENTRYPOINT ["google.com"]
-CMD ["ping"]
+ENTRYPOINT ["ping"]
+CMD ["google.com"]
 CMD sleep 100
 RUN useradd testuser
 USER testuser
