@@ -8,4 +8,5 @@ COPY /app.code /app
 ENTRYPOINT ["google.com"]
 CMD ["ping"]
 CMD sleep 100
+RUN adduser testuser
 USER testuser
