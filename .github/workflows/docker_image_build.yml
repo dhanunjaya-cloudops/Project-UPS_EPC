@@ -1,0 +1,10 @@
+name : docker image build
+on: 
+ push
+ branches: [main]
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps : image building
+    run: docker build -t dhanunjay23230/nginx:1.0 FROM/.
+    
