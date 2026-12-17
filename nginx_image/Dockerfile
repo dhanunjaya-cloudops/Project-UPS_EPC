@@ -1,2 +1,2 @@
-FROM alpine:3.25.1
+FROM almalinux:9-minimal
 RUN dnf install nginx -y
