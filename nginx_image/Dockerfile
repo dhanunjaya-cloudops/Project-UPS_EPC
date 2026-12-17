@@ -1,2 +1,2 @@
 FROM almalinux:9-minimal
-RUN dnf install nginx -y
+RUN curl https://google.com
