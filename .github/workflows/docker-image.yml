@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions
     - name: Build the Docker image
-      run: docker build --tag my-image-name:$(date +%s) FROM/.
+      run: docker build --tag dhanunjay23230:$(date +%s) FROM/.
+    - name: check the images
+      run: docker images
