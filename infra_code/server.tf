@@ -1,12 +1,14 @@
 resource "aws_instance" "ups_epc" {
-    ami =  "ami-0055977a6e828a4f4"
-    instance_type = "t3.micro"
-    vpc_security_group_ids = ["sg-04a1cf64959a54184"]
+  ami                    = var.ami
+  instance_type          = var.instance_type
+  vpc_security_group_ids = [var.sg_id]
+  root_block_device {
+    volume_size = var.volume_size
+    volume_type = var.volume_type
+  }
 
-    tags = {
-      project = "ups_epc"
-      name : "ups_epc"
-    }
-    }
+  tags = var.tags
+
+}
 
 
