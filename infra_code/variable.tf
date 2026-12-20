@@ -29,9 +29,13 @@ variable "tags" {
 }
 
 variable "volume_size" {
-  default     = " "
+  default     = null
   description = " provide the volume size"
-  type        = string
+  type        = number
+  validation {
+    condition = var.volume_size >= 20
+    error_message = "select volume_size is more than 20"
+  }
 }
 variable "volume_type" {
   default     = "gp3"
