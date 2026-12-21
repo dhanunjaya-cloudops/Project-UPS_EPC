@@ -71,41 +71,41 @@ variable "sg_tags" {
 
 
 variable "unique_ports" {
-  default     = ["8080","8080","443", "80"]
+  default     = ["8080", "8080", "443", "80"]
   description = "Do not use these values to open inbound ports"
   type        = set(string)
 }
 
-variable "application_ports"{
+variable "application_ports" {
   description = "Application TCP ports"
-  type = list(number)
-  default = [8080,8080,443, 80]
-  
+  type        = list(number)
+  default     = [8080, 8080, 443, 80]
+
   validation {
-    condition = alltrue([ for port in var.application_ports :port >=1 && port <=65535])
+    condition     = alltrue([for port in var.application_ports : port >= 1 && port <= 65535])
     error_message = "application_ports range is :port >=1 && port <=65535"
-    }
+  }
 }
 
 variable "ec2_config" {
   description = "ec2 instance configuration"
   type = object({
-    public_ip = bool
+    public_ip   = bool
     volume_type = string
-    region = string
-    
-    })
+    region      = string
+
+  })
 
   default = {
-    public_ip = false
+    public_ip   = false
     volume_type = "gp3"
-    region = "us-east-1"
-   }
-  
+    region      = "us-east-1"
+  }
+
 }
 
 variable "application_tags" {
   description = ""
-  type = tuple([bool,string, number])
-  default = [false,"UPS_EPC",2345]  
+  type        = tuple([bool, string, number])
+  default     = [false, "UPS_EPC", 2345]
 }

@@ -1,3 +1,5 @@
+terraform apply -auto-ap
+prove
 data.aws_vpc.default: Reading...
 data.aws_vpc.default: Read complete after 2s [id=vpc-0eb05d99e2e5ea941]
 
@@ -197,3 +199,38 @@ Changes to Outputs:
       + volume_size   = 22
     }
   + first_application_ports = 8080
+aws_security_group.sg_id: Creating...
+aws_security_group.sg_id: Creation complete after 5s [id=sg-068033be9b0d55c94]
+aws_instance.ups_epc_ec2: Creating...
+aws_vpc_security_group_ingress_rule.ingress_rule["80"]: Creating...
+aws_vpc_security_group_ingress_rule.ingress_rule["8080"]: Creating...
+aws_vpc_security_group_ingress_rule.ingress_rule["443"]: Creating...
+aws_vpc_security_group_ingress_rule.ingress_rule["443"]: Creation complete after 1s [id=sgr-0aba6853d55134bd9]
+aws_vpc_security_group_ingress_rule.ingress_rule["80"]: Creation complete after 1s [id=sgr-0120842041c63733b]
+aws_vpc_security_group_ingress_rule.ingress_rule["8080"]: Creation complete after 1s [id=sgr-06651e7ce40b8a0d9]
+aws_instance.ups_epc_ec2: Still creating... [00m10s elapsed]
+aws_instance.ups_epc_ec2: Creation complete after 16s [id=i-09c58b8abf29cf567]
+
+Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+application_metadata = {
+  "Monitoring" = false
+  "application_name" = "UPS_EPC"
+  "application_user_count" = 2345
+}
+application_ports = tolist([
+  8080,
+  8080,
+  443,
+  80,
+])
+ec2_info = {
+  "ami_id" = "ami-0055977a6e828a4f4"
+  "instance_type" = "t3.micro"
+  "private_ip" = "172.31.18.236"
+  "public_ip" = "54.145.197.181"
+  "volume_size" = 22
+}
+first_application_ports = 8080
