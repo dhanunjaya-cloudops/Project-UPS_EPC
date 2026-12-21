@@ -13,21 +13,18 @@ resource "aws_instance" "ups_epc_ec2" {
 resource "aws_security_group" "sg_id" {
   name        = "security group id"
   description = "Do not open SSH or application ports to the internet. You will configure the ports as Terraform data, but no inbound security group rules are required for this exercise"
-  vpc_id      = ""
-  for_each = toset(var.unique_ports)
-  ingress {
-    from_port   = each.value
-    to_port     = each.value
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-  egress {
-    from_port   = each.value
-    to_port     = each.value
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
+  vpc_id      = data.aws_vpc.default.id
+#   for_each = toset(var.unique_ports)
+  
   tags = var.sg_tags
 
+}
+
+resource "aws_vpc_security_group_ingress_rule" "ingress_rule"{
+    security_group_id = aws_security_group.sg_id.id
+    for_each = toset(var.unique_ports)
+    cidr_ipv4 = "10.0.0.0/8"
+    from_port = each.value
+    to_port = each.value
+    ip_protocol = "tcp"
 }

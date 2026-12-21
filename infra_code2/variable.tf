@@ -11,7 +11,7 @@ variable "ami" {
 variable "instance_type" {
   description = "you can provide configurable instance_type"
   type        = string
-  default     = " "
+  default     = "t3.micro"
   validation {
     condition     = contains(["t3.micro", "t3.small", "t3.medium"], var.instance_type)
     error_message = "allowed only t3 micro,t3.small,t3.medium instances for DEV & SIT QA, PRE-PROD Environemnt "
@@ -28,7 +28,7 @@ variable "volume_size" {
   description = "provide volume size as per UPS_EPC requirement"
   type        = number
   validation {
-    condition     = (var.volume_size <= 100 && var.volume_size >= 20)
+    condition     = (var.volume_size < 100 && var.volume_size > 20)
     error_message = "please provide volume_size more than 20Gib and less than 100Gib"
   }
 }
@@ -74,4 +74,15 @@ variable "unique_ports" {
   default     = ["8080","8080","443", "80"]
   description = "Do not use these values to open inbound ports"
   type        = set(string)
+}
+
+variable "application_ports"{
+  description = "Application TCP ports"
+  type = list(number)
+  default = [8080,8080,443, 80]
+  
+  validation {
+    condition = alltrue([ for port in var.application_ports :port >=1 && port <=65535])
+    error_message = "application_ports range is :port >=1 && port <=65535"
+    }
 }
