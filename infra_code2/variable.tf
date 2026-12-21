@@ -1,8 +1,8 @@
-variable "region" {
-  default     = "us-east-1"
-  description = "by default create in us-east-1"
-  type        = string
-}
+# variable "region" {
+#   default     = "us-east-1"
+#   description = "by default create in us-east-1"
+#   type        = string
+# }
 variable "ami" {
   default     = "ami-0055977a6e828a4f4"
   description = "provide ami id"
@@ -24,7 +24,7 @@ variable "sg_id" {
   type        = string
 }
 variable "volume_size" {
-  default     = 20
+  default     = 22
   description = "provide volume size as per UPS_EPC requirement"
   type        = number
   validation {
@@ -33,16 +33,16 @@ variable "volume_size" {
   }
 }
 
-variable "volume_type" {
-  default     = "gp3"
-  description = "Select appropriate volumen_type"
-  type        = string
-}
+# variable "volume_type" {
+#   default     = "gp3"
+#   description = "Select appropriate volume_type"
+#   type        = string
+# }
 
-variable "enable_public_ip" {
-  description = "you can enable public ip as per project requirement"
-  type        = bool
-}
+# variable "enable_public_ip" {
+#   description = "you can enable public ip as per project requirement"
+#   type        = bool
+# }
 
 variable "ec2_tags" {
   default = {
@@ -85,4 +85,27 @@ variable "application_ports"{
     condition = alltrue([ for port in var.application_ports :port >=1 && port <=65535])
     error_message = "application_ports range is :port >=1 && port <=65535"
     }
+}
+
+variable "ec2_config" {
+  description = "ec2 instance configuration"
+  type = object({
+    public_ip = bool
+    volume_type = string
+    region = string
+    
+    })
+
+  default = {
+    public_ip = false
+    volume_type = "gp3"
+    region = "us-east-1"
+   }
+  
+}
+
+variable "application_tags" {
+  description = ""
+  type = tuple([bool,string, number])
+  default = [false,"UPS_EPC",2345]  
 }

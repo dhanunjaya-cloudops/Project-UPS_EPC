@@ -9,3 +9,19 @@ output "ec2_info" {
     ami_id        = aws_instance.ups_epc_ec2.ami
   }
 }
+
+output "application_ports" {
+  value = var.application_ports
+}
+output "first_application_ports"{
+  value = var.application_ports[0]
+}
+
+output "application_metadata" {
+  value = {
+    application_name = var.application_tags[1]
+    application_user_count = var.application_tags[2]
+    Monitoring = var.application_tags[0]
+  }
+  
+}
