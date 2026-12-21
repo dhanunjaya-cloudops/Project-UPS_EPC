@@ -14,15 +14,16 @@ resource "aws_security_group" "sg_id" {
   name        = "security group id"
   description = "Do not open SSH or application ports to the internet. You will configure the ports as Terraform data, but no inbound security group rules are required for this exercise"
   vpc_id      = ""
+  for_each = toset(var.unique_ports)
   ingress {
-    from_port   = "0"
-    to_port     = "0"
+    from_port   = each.value
+    to_port     = each.value
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
   egress {
-    from_port   = "0"
-    to_port     = "0"
+    from_port   = each.value
+    to_port     = each.value
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }

@@ -71,7 +71,7 @@ variable "sg_tags" {
 
 
 variable "unique_ports" {
-  default     = ["8080", "443", "80"]
-  description = "Do not use these values to open inbound ports."
+  default     = ["8080","8080","443", "80"]
+  description = "Do not use these values to open inbound ports"
   type        = set(string)
 }
