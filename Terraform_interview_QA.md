@@ -1,6 +1,6 @@
 # Terraform Interview Questions and Answers | Tasks 1 & 2
 
-**Project:** UPS_EPC | **Cloud:** AWS |   
+**Cloud:** AWS |  
 **Prepared by:** Dhanunjaya Reddy  
 **Topics:** Variables, precedence, data types, validation, EC2, security groups, outputs, and troubleshooting
 
@@ -55,7 +55,7 @@ resource "aws_instance" "web" {
 
 ### Q4. What is Terraform input variable precedence?
 
-**Answer:** For local Terraform CLI root-module input, from lower to higher precedence:
+**Answer:** For local Terraform CLI root-module input, from **lower** to **higher** precedence:
 
 1. Variable `User prompt` terraform ask user to provide value.
 2. Default values access `default`.
@@ -281,35 +281,22 @@ The user confirmed that differing instance IDs in the shared logs were due to de
 
 **Answer:** It is a broad private IPv4 range, not necessarily the exact VPC CIDR or an approved workload source. Task 2 required **no inbound rules**. A safer design removes unnecessary ingress and later permits only approved sources, ideally specific security groups or narrow CIDRs.
 
-### Q22. What does `metadata_options { http_tokens = "required" }` do?
+### Q22. What was the AMI discrepancy?
 
-**Answer:** It requires IMDSv2 session tokens for EC2 instance metadata access, reducing exposure associated with IMDSv1. The reviewed instance reported `HttpTokens: optional`, so enabling the required setting was recommended.
+**Answer:** Always verify AMI owner, OS, architecture, and region before deployment.
 
-### Q23. What was the AMI discrepancy in the exercise?
-
-**Answer:** The original task required Amazon Linux 2023, but AWS `PlatformDetails` in the later instance description reported **Red Hat Enterprise Linux** for AMI `ami-0055977a6e828a4f4`. Always verify AMI owner, OS, architecture, and region before deployment.
-
-### Q24. What production improvements would you make to this Terraform code?
+### Q23. What production improvements would you make to this Terraform code?
 
 **Answer:**
 
 1. Use an approved, verified AMI and explicit subnet selection.
 2. Remove unnecessary inbound rules and use least-privilege security groups.
-3. Require IMDSv2 and explicitly configure EBS encryption.
-4. Use typed variables, validation, consistent tagging, and descriptive resource names.
-5. Review plans before applying; avoid routine `-auto-approve` in shared environments.
-6. Store and protect Terraform state appropriately, commit `.terraform.lock.hcl`, and exclude secrets/state from Git.
-7. Separate task/environment state to avoid accidental changes to unrelated infrastructure.
+3. Use typed variables, validation, consistent tagging, and descriptive resource names.
+4. Review plans before applying; avoid routine `-auto-approve` in shared environments.
+5. Store and protect Terraform state appropriately, commit `.terraform.lock.hcl`, and exclude secrets/state from Git.
+6. Separate task/environment state to avoid accidental changes to unrelated infrastructure.
 
 ---
-
-## Quick self-test (answer without looking above)
-
-1. Which wins: default `t3.micro`, `terraform.tfvars` `t3.small`, `TF_VAR` `t3.medium`, or CLI `-var` `t3.large`?
-2. What does `length(toset(["80", "80", "443"]))` return?
-3. Why can't you reference a resource created with `for_each` as `aws_security_group.example.id` without a key or collection expression?
-4. Why might an EC2 instance be replaced after changing an AMI?
-5. Why does `terraform validate` not prove that an EC2 instance is securely deployed?
 
 ## References
 
@@ -321,4 +308,4 @@ The user confirmed that differing instance IDs in the shared logs were due to de
 
 ---
 
-**Revision method:** Explain each answer in 30–60 seconds, then show a small HCL example and one real AWS use case. Update this file after each completed practice task.
+
