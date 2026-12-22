@@ -78,7 +78,7 @@ aws sts get-caller-identity
 - Expose useful outputs, such as instance ID, private IP, and public IP.
 - Use a `.tfvars` file to separate configuration values from resource code.
 
-### Concepts practiced
+### Concepts
 
 | Concept | Example |
 |---|---|
@@ -176,11 +176,11 @@ Observed EC2 configuration:
 | VPC | `vpc-0eb05d99e2e5ea941` |
 | Instance type | `t3.micro` |
 | Root EBS | 22 GiB, `gp3` |
-| Public IPv4 | Assigned in the shared deployment output |
+| Public IPv4 | Assigned in the shared deployment output because IPv4 auto assignement is "yes"|
 | Example application name | `UPS_EPC` |
 | First application port | `8080` |
 
-> The user later destroyed the earlier infrastructure and created a new instance. IDs and IPs can therefore differ between CLI outputs; the values above are historical evidence, **not a current live inventory**.
+
 
 ### Troubleshooting investigation: Unexpected public IP
 
@@ -291,7 +291,7 @@ Commit `.terraform.lock.hcl` to lock provider selections. Do not commit AWS acce
 
 **Author:** Dhanunjaya Reddy  
 **Purpose:** Hands-on DevOps learning and documented AWS Terraform practice.  
-**Documentation status:** Task 1 and Task 2 reviewed; Task 2 deployed successfully with security and networking follow-up items recorded.
+
 
 
 
