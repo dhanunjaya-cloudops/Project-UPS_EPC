@@ -1,10 +1,9 @@
 # Terraform Interview Questions and Answers | Tasks 1 & 2
 
-**Project:** UPS_EPC | **Cloud:** AWS | **Level:** Beginner to Intermediate  
-**Practiced by:** Dhanunjaya Reddy  
+**Project:** UPS_EPC | **Cloud:** AWS |   
+**Prepared by:** Dhanunjaya Reddy  
 **Topics:** Variables, precedence, data types, validation, EC2, security groups, outputs, and troubleshooting
 
-> These are interview-ready explanations based on the Task 1 and Task 2 exercises. Deployment examples are learning evidence, not production approval.
 
 ## Task 1: Terraform Variables
 
@@ -58,11 +57,11 @@ resource "aws_instance" "web" {
 
 **Answer:** For local Terraform CLI root-module input, from lower to higher precedence:
 
-1. Variable `default`.
-2. Environment variable such as `TF_VAR_instance_type`.
-3. `terraform.tfvars`, then `terraform.tfvars.json` if present.
-4. `*.auto.tfvars` and `*.auto.tfvars.json`, processed in lexical filename order.
-5. `-var` and `-var-file` CLI arguments, in the order supplied (later overrides earlier).
+1. Variable `User prompt` terraform ask user to provide value.
+2. Default values access `default`.
+3. Environment variables `export TF_VAR_instance_type="t3.large"`  `unset TF_VAR_instance_type`
+4. create file `terraform.tfvar` declare value `instance_type = t3.large` cmd `terraform plan -var-file="terraform.tfvar"`
+5. commande line input passing `-var "<var_name>=<var_value>"` CLI arguments, in the order supplied (later overrides earlier).
 
 **Practice scenario:**
 
