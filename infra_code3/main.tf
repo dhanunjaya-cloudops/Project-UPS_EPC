@@ -1,6 +1,6 @@
 resource "aws_instance" "main" {
   #   count                       = var.enable_ec2 ? length(var.Instance_Unique_names) : 0
-  count                       = 3
+  count                       = 2
   ami                         = var.ami
   subnet_id                   = "subnet-0c1068fa68fda35b4"
   vpc_security_group_ids      = [aws_security_group.ups_epc_security.id]
