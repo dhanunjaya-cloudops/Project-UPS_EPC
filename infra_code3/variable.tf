@@ -1,11 +1,14 @@
 variable "Instance_Unique_names" {
   description = "Instance_Unique_names"
   type        = list(string)
-  default     = ["Development_UPSEPC", "SIT_UPSEPC", "PRE_RPOD_UPSEPC"]
+  default     = ["Development_UPSEPC", "SIT_UPSEPC", "PRE_PROD_UPSEPC"]
 
   validation {
-    condition     = length(var.Instance_Unique_names) == 3
-    error_message = "Instance_Unique_names count limit shouldn't be more than three."
+    condition = (
+      length(var.Instance_Unique_names) >= 1 &&
+      length(var.Instance_Unique_names) >= 3 &&
+    length(distinct(var.Instance_Unique_names)) == length(var.Instance_Unique_names))
+    error_message = "provide between 1 and 3 Instance unique names"
   }
 }
 
