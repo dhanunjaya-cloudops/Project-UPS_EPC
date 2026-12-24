@@ -1,12 +1,12 @@
 variable "Instance_Unique_names" {
-	description = "Instance_Unique_names"
-	type = list(string)
-	default = ["Development_UPSEPC","SIT_UPSEPC","PRE_RPOD_UPSEPC"]
-	
-    validation  {
-	    condition = length(var.Instance_Unique_names) == 3 
-	    error_message = "Instance_Unique_names count limit shouldn't be more than three."
-	}
+  description = "Instance_Unique_names"
+  type        = list(string)
+  default     = ["Development_UPSEPC", "SIT_UPSEPC", "PRE_RPOD_UPSEPC"]
+
+  validation {
+    condition     = length(var.Instance_Unique_names) == 3
+    error_message = "Instance_Unique_names count limit shouldn't be more than three."
+  }
 }
 
 # variable "tags" {
@@ -16,9 +16,9 @@ variable "Instance_Unique_names" {
 
 
 variable "enable_ec2" {
-	description = "Create instances only when in deployment window."
-	type = bool
-	default = false
+  description = "Create instances only when in deployment window."
+  type        = bool
+  default     = false
 }
 
 
