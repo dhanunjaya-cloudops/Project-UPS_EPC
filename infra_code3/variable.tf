@@ -1,7 +1,7 @@
 variable "Instance_Unique_names" {
   description = "Instance_Unique_names"
   type        = list(string)
-  default     = ["Development_UPSEPC", "PRE_PROD_UPSEPC"]
+  default     = ["Development_UPSEPC","SIT_UPSEPC", "PRE_PROD_UPSEPC"]
 
   validation {
     condition = (
