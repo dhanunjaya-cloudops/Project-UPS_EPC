@@ -9,6 +9,13 @@ variable "environment"{
 		error_message = "environment must contain any of these inputs dev, sit, prod"
 	}
 }
+
+variable "ami"{
+    description = "ami input"
+    type = string
+    default = "ami-0055977a6e828a4f4"
+
+}
 variable "Instance_type" {
 	description = "Different instances used for each environment"
 	type = map(string)
@@ -38,7 +45,7 @@ variable "ebs_volume" {
 	}
 }
 
-variable "ebs_type" {
+variable "volume_type" {
 	description = "ebs type is gp3"
 	type = string
 	default = "gp3"

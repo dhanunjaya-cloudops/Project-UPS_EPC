@@ -1,11 +1,11 @@
 resource "aws_instance" "main" {
 	var.ec2_enabled == true ? 1 : 0
 	for_each = var.ec2_count
-	ami = ""
+	ami = var.ami
 	instance_type = each.value.instance_type
-	aws_vpc_security_groups = [""]
-	enable_public_ip_assignment = each.value.public_ip
-	root_block_devices {
+	vpc_security_group_ids = ["aws_security_group.main.id"]
+	associate_public_ip_address = each.value.public_ip
+	root_block_device {
 		volume_size = each.value.volume_size
 		volume_type = var.volume_type
 		encrypted = each.volume.encrypted
@@ -18,5 +18,6 @@ resource "aws_instance" "main" {
 
 resource "aws_security_group" "main"{
 	description = ""
-	Name = 
-	}
+	name = ""
+
+}
