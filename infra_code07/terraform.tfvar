@@ -1,0 +1,16 @@
+
+dev.tfvar
+
+environment = "Dev"
+enable_ec2= true
+
+sit.tfvar
+
+environment = "Sit"
+enable_ec2= true
+
+prod.tfvar
+
+environment = "Prod"
+enable_ec2= true
+
