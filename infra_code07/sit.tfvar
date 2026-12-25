@@ -1,0 +1,2 @@
+environment = "sit"
+enable_ec2= true

@@ -9,6 +9,6 @@ terraform {
 
 provider "aws" {
   # Configuration options
-  region = var.ec2_config.region
+  region = var.region
 
 }
