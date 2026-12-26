@@ -1,20 +1,20 @@
 resource "aws_instance" "main" {
-  for_each                    = var.ec2_count
+    
+  for_each                    = {for k, v in var.ec2_config : k => v if k  == var.environment}
   ami                         = var.ami
-  instance_type               = each.value
+  instance_type               = each.value.Instance_type
   vpc_security_group_ids      = ["aws_security_group.main.id"]
   associate_public_ip_address = var.public_ip
   root_block_device {
-    volume_size = each.value
+    volume_size = each.value.ebs_volume
     volume_type = var.volume_type
     encrypted   = var.encryption
   }
   tags = merge(
     local.common_tags,
     {
-      Managed_by = "Terraform"
-      costcenter = each.value
-  })
+        costcenter = each.key
+    })
 }
 
 resource "aws_security_group" "main" {

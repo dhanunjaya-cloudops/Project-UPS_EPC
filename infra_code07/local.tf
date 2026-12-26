@@ -5,9 +5,11 @@ locals {
     Environment = "UPS_EPC-${var.environment}"
     Project     = "UPS_EPC"
     ManagedBy   = "Terraform"
-    costcenter  = var.costcenter
+    # costcenter = {for costcenter, value in var.ec2_config : costcenter => value if var.ec2_config.key =="${var.environment}"}
+     
   }
 }
+
 
 locals {
     sg_tags = {
