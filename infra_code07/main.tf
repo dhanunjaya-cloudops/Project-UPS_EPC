@@ -1,6 +1,6 @@
 resource "aws_instance" "main" {
     
-  for_each                    = {for k, v in var.ec2_config : k => v if k  == var.environment}
+  for_each                    = {for environemnt, v in var.ec2_config : environment => v if environment  == var.environment}
   ami                         = var.ami
   instance_type               = each.value.Instance_type
   vpc_security_group_ids      = ["aws_security_group.main.id"]
