@@ -1,7 +1,6 @@
 locals {
   common_tags = {
     environment = "${var.environment}"
-    Name        = "UPS_EPC-${var.environment}"
     Environment = "UPS_EPC-${var.environment}"
     Project     = "UPS_EPC"
     ManagedBy   = "Terraform"
@@ -18,4 +17,8 @@ locals {
     Managed_by  = "Terraform"
     # costcenter  = var.costcenter
     }
+}
+
+locals {
+    selected_env = var.ec2_config[var.environment]
 }

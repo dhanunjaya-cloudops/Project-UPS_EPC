@@ -8,11 +8,7 @@ variable "region" {
 variable "enable_ec2" {
   description = "to get ec2 instance provision"
   type        = bool
-
-  validation {
-    condition     = var.enable_ec2 == true ? true : false
-    error_message = "No instances will be provisioned for any environment"
-  }
+  
 
 }
 
@@ -64,8 +60,8 @@ variable "ec2_config" {
             Monitoring = false
         }
         "prod" = {
-            ec2_count = 1
-            Instance_type = "t3.medium"
+            ec2_count = 2
+            Instance_type = "t3.micro"
             ebs_volume = 20
             costcenter = "PROD-001"
             Monitoring = true
@@ -73,40 +69,6 @@ variable "ec2_config" {
     }  
 }
 
-# variable "ec2_count" {
-#   description = "Each environment have different ec2 count"
-#   type        = map(number)
-#   default = {
-#     dev  = 1
-#     sit  = 1
-#     prod = 2
-#   }
-#   # validation {
-#   #     condition = var.ec2_count <=1 && var.ec2_count >=2
-#   #     error_message = "No instances will be provisioned"
-#   # }
-# }
-# variable "Instance_type" {
-#   description = "Different instances used for each environment"
-#   type        = map(string)
-#   default = {
-#     dev  = "t3.micro"
-#     sit  = "t3.small"
-#     prod = "t3.medium"
-#   }
-# }
-
-
-
-# variable "ebs_volume" {
-#   description = "Each environment created with different volumes sizes"
-#   type        = map(number)
-#   default = {
-#     dev  = 20
-#     sit  = 30
-#     prod = 50
-#   }
-# }
 
 variable "volume_type" {
   description = "ebs type is gp3"

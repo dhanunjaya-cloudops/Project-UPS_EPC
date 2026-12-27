@@ -1,3 +1,2 @@
-enable_ec2 = true
-enable_sg = true
+enable_ec2 = false
 environment = "dev"
